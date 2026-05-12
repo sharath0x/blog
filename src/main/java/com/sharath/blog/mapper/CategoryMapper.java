@@ -2,6 +2,7 @@ package com.sharath.blog.mapper;
 
 import com.sharath.blog.domain.PostStatusEnum;
 import com.sharath.blog.domain.dto.CategoryDto;
+import com.sharath.blog.domain.dto.CreateCategoryRequest;
 import com.sharath.blog.domain.entities.Category;
 import com.sharath.blog.domain.entities.Post;
 import org.mapstruct.Mapper;
@@ -15,7 +16,9 @@ import java.util.List;
 public interface CategoryMapper {
 
     @Mapping(target = "postCount", source = "posts", qualifiedByName = "calculatePostCount")
-    public CategoryDto toDto(Category category);
+    CategoryDto toDto(Category category);
+
+    Category toEntity(CreateCategoryRequest createCategoryRequest);
 
     @Named("calculatePostCount")
     default long calculatePostCount(List<Post> posts) {
